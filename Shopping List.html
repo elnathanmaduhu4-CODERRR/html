@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Shopping List</title>
+    <style>
+        body {
+            font: 12px system-ui,
+                sans-serif;
+            max-width: 240px;
+            margin: 20px auto;
+            padding: 10px;
+            border: 1px solid #1fc513;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px orange;
+        }
+
+        h3 {
+            font-size: 15px;
+            text-transform: uppercase;
+            color: #a90850;
+            margin: 10px 0 4px;
+        }
+
+        h3:first-of-type {
+            margin-top: 0;
+        }
+
+        #myForm {
+            display: flex;
+            gap: 10px;
+        }
+
+        #myInput {
+            flex: 1;
+            padding: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            outline: none;
+        }
+
+        #myInput:focus {
+            border-color: #4f46e5;
+        }
+
+        #myForm button {
+            background: #cb09be;
+            color: #fff;
+            border: none;
+            padding: 40px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        #myItem {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #myItem li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 6px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            margin-bottom: 4px;
+        }
+
+        #myItem button {
+            background: none;
+            border: none;
+            color: #5c1fb1;
+            cursor: pointer;
+            font-size: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>Add your Shopping List here</h3>
+    <form id="myForm">
+        <input id="myInput" type="text" />
+        <button>Add</button>
+    </form>
+
+    <h3>Shopping List</h3>
+    <ul id="myItem"></ul>
+    <script>
+        var myForm = document.getElementById("myForm");
+        var myInput = document.getElementById("myInput");
+        var myItem = document.getElementById("myItem");
+
+        myForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            if (myInput.value.trim() === "") {
+                myInput.placeholder = "Please enter the item.";
+                myInput.style.borderColor = "ef4444";
+                return;
+            }
+            else {
+                myInput.placeholder = "Enter an item";
+                myInput.style.borderColor = "#ccc";
+            }
+            createItem(myInput.value);
+        });
+
+        function createItem(inputItems) {
+            var items = `<li>${inputItems}
+        <button onclick="deleteElement(this)">Delete</button> </li>`;
+            myItem.insertAdjacentHTML("beforeend", items);
+            myInput.value = "";
+            myInput.focus();
+        }
+
+        function deleteElement(ElementToDelete) {
+            ElementToDelete.parentElement.remove();
+        }
+    </script>
+</body>
+
+</html>
