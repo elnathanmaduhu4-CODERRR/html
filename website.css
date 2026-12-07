@@ -1,0 +1,224 @@
+
+/* BASIC SETTINGS */
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.8em;
+    color: #555;
+    background-color: #fff8e7;
+}
+
+/* NAVIGATION BAR */
+
+.topnav {
+    overflow: hidden;
+    background-color: #333;
+}
+
+.topnav a {
+    float: left;
+    color: #1affa3;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.topnav a:hover {
+    background-color: yellowgreen;
+    color: black;
+}
+
+.topnav a.active {
+    background-color: orangered;
+    color: wheat;
+}
+
+
+
+/* PARALLAX IMAGES */
+
+.pimg1,
+.pimg2,
+.pimg3 {
+    position: relative;
+    opacity: 1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+#tagline{
+    margin-top: 200px;
+}
+
+/* FIRST IMAGE */
+
+.pimg1 {
+    background-image: url("https://tse4.mm.bing.net/th/id/OIP.wcRCBWRSiN2ZU0ZQzqzcyAHaEQ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
+    min-height: 500px;
+}
+
+
+/* SECOND IMAGE */
+
+.pimg2 {
+    background-image: url("https://upload.wikimedia.org/wikipedia/commons/e/ea/Mc_donalds-toronto.jpg");
+    min-height: 450px;
+}
+
+
+/* THIRD IMAGE */
+
+.pimg3 {
+    background-image: url("https://tse2.mm.bing.net/th/id/OIP.Y0vy4nA7EcjZHK1omku-GAHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3");
+    min-height: 420px;
+}
+
+
+/* TEXT ON IMAGES */
+
+.ptext {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    text-align: center;
+    color: whitesmoke;
+    font-size: 30px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.ptext .border {
+    background-color: #d84b4b;
+    color: blanchedalmond;
+    padding: 25px;
+}
+
+.ptext .border.trans {
+    background-color: transparent;
+    border: 2px solid purple;
+}
+
+.ptext p {
+    font-size: 18px;
+    letter-spacing: 3px;
+    text-transform: none;
+}
+
+
+/* SECTIONS */
+
+.section {
+    text-align: center;
+    padding: 50px 80px;
+}
+
+.section h2 {
+    color: orangered;
+    font-size: 30px;
+}
+
+.section p {
+    max-width: 920px;
+    margin: 10px auto;
+}
+
+
+/* MENU */
+
+.menu {
+    background-color: #fff3d6;
+}
+
+.food-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+
+/* FOOD CARDS */
+
+.food-card {
+    background-color: white;
+    width: 220px;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px #555;
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px #1affa3;
+}
+
+.food-card h3 {
+    color: orangered;
+}
+
+
+/* CONTACT */
+
+.contact {
+    background-color: yellowgreen;
+}
+
+
+/* BUTTON */
+
+button {
+    background-color: orangered;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: grey;
+}
+
+
+/* FOOTER */
+
+.section-dark {
+    background-color: #555;
+    color: aqua;
+    text-align: center;
+    padding: 30px;
+}
+
+
+/* MOBILE */
+
+@media (max-width: 570px) {
+
+    .pimg1,
+    .pimg2,
+    .pimg3 {
+        background-attachment: scroll;
+    }
+
+    .section {
+        padding: 35px 20px;
+    }
+
+    .topnav a {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .ptext {
+        font-size: 20px;
+    }
+}
